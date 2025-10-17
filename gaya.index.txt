@@ -1,0 +1,169 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f8; /* Biru-putih lembut */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #0d47a1; /* Biru gelap */
+}
+
+h1 {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #1565c0; /* Biru sedang */
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Tampilan Soal */
+.question-text {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.options-list {
+    list-style: none;
+    padding: 0;
+}
+
+.option-item {
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.option-item:hover:not(.selected) {
+    background-color: #f5f5f5;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+    accent-color: #1565c0;
+}
+
+.selected {
+    background-color: #e3f2fd; /* Biru muda */
+    border-color: #1565c0;
+}
+
+/* Tombol */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s, transform 0.1s;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background-color: #1565c0; /* Biru utama */
+    color: white;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background-color: #0d47a1;
+}
+
+.secondary-btn {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background-color: #bdbdbd;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Navigasi dan Info */
+.navigation-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.submit-area {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Animasi Perpindahan Soal */
+.fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Mulai Kuis */
+#start-screen input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+#start-screen label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+#start-quiz-btn {
+    width: 100%;
+}

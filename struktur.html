@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Biologi Interaktif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kuis Keanekaragaman Hayati dan Fisiologi</h1>
+            <p id="quiz-status"></p>
+        </header>
+
+        <div id="start-screen" class="card">
+            <h2>Selamat Datang!</h2>
+            <p>Masukkan data diri Anda untuk memulai kuis.</p>
+            <label for="student-name">Nama Siswa:</label>
+            <input type="text" id="student-name" required>
+            <label for="student-absen">No. Absen:</label>
+            <input type="number" id="student-absen" required>
+            <label for="student-class">Kelas:</label>
+            <input type="text" id="student-class" required>
+            <button id="start-quiz-btn" class="primary-btn">Mulai Kuis</button>
+        </div>
+
+        <div id="quiz-container" style="display: none;">
+            <div class="quiz-info">
+                <span id="question-indicator"></span>
+                <span id="timer">Waktu: 00:00</span>
+            </div>
+
+            <div id="question-card" class="card">
+                </div>
+
+            <div class="navigation-controls">
+                <button id="prev-btn" class="secondary-btn" disabled>← Sebelumnya</button>
+                <button id="next-btn" class="primary-btn">Selanjutnya →</button>
+            </div>
+
+            <div class="submit-area">
+                <button id="submit-quiz-btn" class="primary-btn" style="display: none;">Kirim Jawaban</button>
+            </div>
+        </div>
+
+        <div id="results-screen" class="card" style="display: none;">
+            <h2>Hasil Kuis</h2>
+            <p id="score-display"></p>
+            <p id="time-display"></p>
+            <p id="motivation-message"></p>
+            <button id="download-results-btn" class="secondary-btn" style="display: none;">⬇️ Download Hasil Kuis (.csv)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

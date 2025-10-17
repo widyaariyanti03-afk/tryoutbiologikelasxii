@@ -1,0 +1,448 @@
+// Data Soal dari lampiran Anda
+const questions = [
+    {
+        question: "Munculnya berbagai varietas mangga seperti mangga arumanis, manalagi, dan golek merupakan contoh keanekaragaman hayati tingkat...",
+        options: ["Gen", "Jenis", "Ekosistem", "Komunitas", "Populasi"],
+        answer: "Gen"
+    },
+    {
+        question: "Seorang ilmuwan berhasil mengisolasi strain bakteri patogen baru dari lingkungan ekstrem. Bakteri ini diketahui merupakan bakteri Gram negatif, memiliki kapsul tebal, mampu membentuk biofilm, dan membawa plasmid yang mengkode pompa efluks. Manakah evaluasi yang paling tepat mengenai potensi bakteri ini?",
+        options: [
+            "Kapsulnya hanya berfungsi untuk pergerakan dan tidak menambah virulensi.",
+            "Bakteri ini mudah dibasmi dengan deterjen karena memiliki membran luar.",
+            "Bakteri ini tidak berbahaya bagi manusia karena berasal dari lingkungan ekstrem.",
+            "Bakteri ini kemungkinan rentan terhadap antibiotik golongan Penisilin.",
+            "Bakteri ini memiliki potensi resistensi multi-obat yang sangat tinggi dan sulit untuk dieradikasi."
+        ],
+        answer: "Bakteri ini memiliki potensi resistensi multi-obat yang sangat tinggi dan sulit untuk dieradikasi."
+    },
+    {
+        question: "Sebuah kultur bakteri X diwarnai dengan prosedur pewarnaan Gram dan hasilnya menunjukkan warna ungu. Ketika kultur ini diberi antibiotik beta-laktam, sebagian besar bakteri mati. Namun, ketika kultur bakteri Y yang berwarna merah setelah pewarnaan Gram diberi antibiotik yang sama, tidak terjadi kematian bakteri yang signifikan. Analisis yang paling tepat untuk fenomena ini adalah...",
+        options: [
+            "Bakteri Y memiliki membran luar yang menghalangi penetrasi antibiotik ke lapisan peptidoglikan.",
+            "Bakteri X memiliki lapisan peptidoglikan yang tipis sehingga mudah ditembus antibiotik.",
+            "Resistensi bakteri Y disebabkan oleh ketiadaan dinding sel sama sekali.",
+            "Bakteri X tidak memiliki membran sel sehingga antibiotik dapat langsung masuk.",
+            "Efektivitas antibiotik beta-laktam tidak berhubungan dengan tipe dinding sel bakteri"
+        ],
+        answer: "Bakteri Y memiliki membran luar yang menghalangi penetrasi antibiotik ke lapisan peptidoglikan."
+    },
+    {
+        question: "Dalam ekosistem terumbu karang di Bunaken, terjadi interaksi antara alga zooxanthellae yang hidup di jaringan polip karang. Jika terjadi peningkatan suhu laut yang menyebabkan coral bleaching, analisis dampak yang paling tepat terhadap jaring-jaring makanan adalah...",
+        options: [
+            "Populasi ikan herbivora akan meningkat pesat karena berkurangnya predator.",
+            "Komunitas terumbu karang akan segera digantikan oleh ekosistem mangrove.",
+            "Produktivitas primer ekosistem akan meningkat karena lebih banyak cahaya matahari mencapai dasar laut.",
+            "Tidak akan ada dampak signifikan karena ikan dapat mencari sumber makanan lain.",
+            "Karang akan mati, menyebabkan hilangnya habitat utama bagi ikan-ikan kecil dan invertebrata, sehingga populasi predator puncak (ikan besar) akan menurun."
+        ],
+        answer: "Karang akan mati, menyebabkan hilangnya habitat utama bagi ikan-ikan kecil dan invertebrata, sehingga populasi predator puncak (ikan besar) akan menurun."
+    },
+    {
+        question: "Dalam merancang sebuah kota baru yang berkelanjutan di Kalimantan, prinsip ekologis fundamental yang harus diterapkan untuk meminimalisir dampak negatif terhadap ekosistem sekitar adalah….",
+        options: [
+            "Mengimpor semua kebutuhan pangan dari luar pulau untuk mencegah pembukaan lahan pertanian.",
+            "Mempertahankan tutupan vegetasi asli semaksimal mungkin dan mengintegrasikan ruang terbuka hijau serta koridor satwa.",
+            "Membangun sebanyak mungkin gedung pencakar langit untuk menghemat lahan.",
+            "Membangun sistem drainase beton untuk mencegah banjir di seluruh area kota.",
+            "Memusatkan semua aktivitas industri di tepi sungai besar untuk memudahkan pembuangan limbah."
+        ],
+        answer: "Mempertahankan tutupan vegetasi asli semaksimal mungkin dan mengintegrasikan ruang terbuka hijau serta koridor satwa."
+    },
+    {
+        question: "Dalam sebuah eksperimen, enzim ptialin (amilase saliva) yang memiliki pH optimum 7, dimasukkan ke dalam larutan dengan pH 2. Setelah beberapa saat, larutan dinetralkan kembali ke pH 7, namun enzim tetap tidak menunjukkan aktivitas. Analisis yang paling tepat untuk menjelaskan fenomena ini adalah...",
+        options: [
+            "Enzim memerlukan kofaktor yang hanya aktif pada pH 2.",
+            "Terjadi inhibisi non-kompetitif yang bersifat sementara (reversibel).",
+            "Terjadi inhibisi kompetitif oleh ion H+ pada sisi aktif enzim.",
+            "Substrat amilum telah habis bereaksi saat berada pada pH 2.",
+            "Enzim mengalami denaturasi ireversibel akibat kondisi asam"
+        ],
+        answer: "Enzim mengalami denaturasi ireversibel akibat kondisi asam"
+    },
+    {
+        question: "Seseorang yang menderita sirosis hati (kerusakan hati parah) sering mengalami edema (pembengkakan) pada bagian tubuh bawah. Analisis mekanisme yang paling mendasari fenomena ini adalah kegagalan hati untuk memproduksi...",
+        options: [
+            "Sel darah merah, sehingga pengangkutan oksigen terganggu.",
+            "Faktor pembekuan darah, sehingga mudah terjadi perdarahan.",
+            "Empedu, sehingga pencernaan lemak menjadi tidak efisien.",
+            "Albumin, protein plasma utama yang menjaga tekanan osmotik darah.",
+            "Glukosa, sehingga tubuh kekurangan sumber energi utama."
+        ],
+        answer: "Albumin, protein plasma utama yang menjaga tekanan osmotik darah."
+    },
+    {
+        question: "Seorang perokok berat mengalami kerusakan pada silia di sepanjang trakeanya. Analisislah dampak langsung kondisi ini terhadap sistem pertahanan tubuh dan sistem peredaran darah!",
+        options: [
+            "Penurunan produksi surfaktan di alveolus.",
+            "Peningkatan risiko infeksi paru-paru yang dapat memicu respons inflamasi sistemik.",
+            "Penurunan laju pernapasan karena penyempitan bronkus.",
+            "Peningkatan afinitas hemoglobin terhadap oksigen di paru-paru.",
+            "Peningkatan tekanan darah secara drastis karena kegagalan pertukaran gas."
+        ],
+        answer: "Peningkatan risiko infeksi paru-paru yang dapat memicu respons inflamasi sistemik."
+    },
+    {
+        question: "Saat cuaca panas, tubuh kita berkeringat. Proses ini merupakan contoh keterkaitan antara sistem ekskresi dan sistem saraf. Analisis mekanisme yang paling tepat adalah...",
+        options: [
+            "Keringat diproduksi oleh ginjal dan disalurkan ke kulit melalui pembuluh khusus.",
+            "Kelenjar keringat secara otomatis aktif jika suhu kulit melebihi 37°C.",
+            "Kulit mengirimkan sinyal langsung ke jantung untuk memperlambat denyutnya.",
+            "Hipotalamus di otak (sistem saraf) mendeteksi peningkatan suhu darah, lalu mengirimkan sinyal saraf ke kelenjar keringat di kulit (sistem ekskresi) untuk memproduksi keringat.",
+            "Otot-otot di sekitar kulit berkontraksi untuk memeras keluar keringat"
+        ],
+        answer: "Hipotalamus di otak (sistem saraf) mendeteksi peningkatan suhu darah, lalu mengirimkan sinyal saraf ke kelenjar keringat di kulit (sistem ekskresi) untuk memproduksi keringat."
+    },
+    {
+        question: "Seseorang yang menderita sirosis hati seringkali mengalami jaundice (kulit dan mata menguning) dan edema (pembengkakan karena cairan). Evaluasi yang paling tepat mengenai keterkaitan gejala ini dengan sistem ekskresi lain adalah...",
+        options: [
+            "Hati yang rusak tidak bisa membuang sel darah merah, yang kemudian menumpuk di kulit.",
+            "Kegagalan hati memproses bilirubin (zat sisa dari pemecahan sel darah merah) menyebabkan penumpukan di darah dan jaringan (jaundice).",
+            "Kegagalan memproduksi albumin menyebabkan cairan darah merembes ke jaringan (edema), yang membebani kerja ginjal.",
+            "Kulit mencoba mengambil alih fungsi hati dengan cara mengubah warnanya menjadi kuning.",
+            "Semua racun dari hati dialihkan ke paru-paru, menyebabkan sesak napas."
+        ],
+        answer: "Kegagalan hati memproses bilirubin (zat sisa dari pemecahan sel darah merah) menyebabkan penumpukan di darah dan jaringan (jaundice)."
+    },
+    {
+        question: "Seorang anak pulih dari penyakit campak. Manakah mekanisme berikut yang memberikan perlindungan jangka panjang paling efektif terhadap infeksi campak di masa depan?",
+        options: [
+            "Pemberian antibodi (gamma globulin) dari luar tubuh",
+            "Integritas kulit dan membran mukosa sebagai penghalang fisik",
+            "Keberadaan neutrofil yang selalu siap di dalam darah",
+            "Pembentukan sel B memori dan sel T memori yang spesifik terhadap virus campak.",
+            "Aktivitas sel Natural Killer (NK) yang menghancurkan sel terinfeksi secara non-spesifik."
+        ],
+        answer: "Pembentukan sel B memori dan sel T memori yang spesifik terhadap virus campak."
+    },
+    {
+        question: "Seorang pasien dapat merasakan sentuhan di tangannya tetapi tidak dapat menggerakkan jari-jarinya untuk merespons. Analisislah lokasi kerusakan yang paling mungkin terjadi pada jalur sarafnya.",
+        options: [
+            "Neuron sensorik",
+            "Reseptor di kulit",
+            "Interneuron di otak",
+            "Neuron motorik",
+            "Saraf otonom"
+        ],
+        answer: "Neuron motorik"
+    },
+    {
+        question: "Suhu skrotum yang sekitar 1-2°C lebih rendah dari suhu inti tubuh sangat krusial untuk spermatogenesis. Manakah struktur dan mekanisme berikut yang paling berperan aktif dalam termoregulasi testis?",
+        options: [
+            "Produksi cairan oleh kelenjar prostat.",
+            "Aktivitas sel Leydig dalam memproduksi testosteron.",
+            "Struktur kepala epididimis.",
+            "Struktur tubulus seminiferus yang berliku-liku.",
+            "Kontraksi dan relaksasi otot kremaster serta otot dartos pada skrotum."
+        ],
+        answer: "Kontraksi dan relaksasi otot kremaster serta otot dartos pada skrotum."
+    },
+    {
+        question: "Setelah ovulasi, folikel yang ditinggalkan di ovarium akan berkembang menjadi korpus luteum. Analisislah peran hormonal utama dari struktur temporer ini.",
+        options: [
+            "Menghasilkan Luteinizing Hormone (LH) dalam jumlah besar.",
+            "Menghasilkan sel telur baru untuk siklus berikutnya.",
+            "Memproduksi Follicle-Stimulating Hormone (FSH).",
+            "Mensekresikan hormon progesteron yang berfungsi mempertahankan ketebalan endometrium.",
+            "Memicu proses menstruasi secara langsung."
+        ],
+        answer: "Mensekresikan hormon progesteron yang berfungsi mempertahankan ketebalan endometrium."
+    }
+];
+
+// Inisialisasi State Kuis
+let currentQuestionIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let startTime;
+let timerInterval;
+
+const QUIZ_COMPLETED_KEY = 'quizCompleted';
+const QUIZ_RESULTS_KEY = 'quizResults';
+const STUDENT_DATA_KEY = 'studentData';
+
+// Elemen DOM
+const startScreen = document.getElementById('start-screen');
+const quizContainer = document.getElementById('quiz-container');
+const resultsScreen = document.getElementById('results-screen');
+const startQuizBtn = document.getElementById('start-quiz-btn');
+const submitQuizBtn = document.getElementById('submit-quiz-btn');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const questionCard = document.getElementById('question-card');
+const questionIndicator = document.getElementById('question-indicator');
+const timerDisplay = document.getElementById('timer');
+const quizStatus = document.getElementById('quiz-status');
+const downloadResultsBtn = document.getElementById('download-results-btn');
+
+// --- Fungsi Utama ---
+
+function checkCompletionStatus() {
+    // Cek apakah kuis sudah selesai
+    const isCompleted = localStorage.getItem(QUIZ_COMPLETED_KEY);
+    if (isCompleted) {
+        startScreen.style.display = 'none';
+        quizContainer.style.display = 'none';
+        resultsScreen.style.display = 'block';
+        quizStatus.innerHTML = `⚠️ **Kamu sudah menyelesaikan kuis ini. Terima kasih!**`;
+        
+        // Tampilkan tombol download jika ada hasil
+        const results = JSON.parse(localStorage.getItem(QUIZ_RESULTS_KEY) || '[]');
+        if (results.length > 0) {
+            downloadResultsBtn.style.display = 'block';
+        }
+
+        // Tampilkan pesan hasil (meski hanya dummy)
+        document.getElementById('score-display').innerHTML = `Silakan hubungi guru Anda untuk detail skor.`;
+        document.getElementById('time-display').style.display = 'none';
+        document.getElementById('motivation-message').style.display = 'none';
+        
+        // Non-aktifkan tombol start
+        startQuizBtn.disabled = true;
+
+    } else {
+        // Jika belum, tampilkan start screen
+        startScreen.style.display = 'block';
+        quizContainer.style.display = 'none';
+        resultsScreen.style.display = 'none';
+        quizStatus.innerHTML = ``;
+    }
+}
+
+function startQuiz() {
+    const name = document.getElementById('student-name').value;
+    const absen = document.getElementById('student-absen').value;
+    const studentClass = document.getElementById('student-class').value;
+
+    if (!name || !absen || !studentClass) {
+        alert('Mohon isi semua data diri (Nama, Absen, Kelas) sebelum memulai.');
+        return;
+    }
+
+    // Simpan data siswa sementara
+    localStorage.setItem(STUDENT_DATA_KEY, JSON.stringify({ name, absen, studentClass }));
+
+    // Setup Awal
+    currentQuestionIndex = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    startTime = new Date();
+    
+    // Tampilkan kuis
+    startScreen.style.display = 'none';
+    quizContainer.style.display = 'block';
+    resultsScreen.style.display = 'none';
+    
+    renderQuestion();
+    startTimer();
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        const elapsedSeconds = Math.floor((new Date() - startTime) / 1000);
+        const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+        const seconds = String(elapsedSeconds % 60).padStart(2, '0');
+        timerDisplay.textContent = `Waktu: ${minutes}:${seconds}`;
+    }, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+}
+
+function renderQuestion() {
+    const q = questions[currentQuestionIndex];
+    const questionNumber = currentQuestionIndex + 1;
+    const totalQuestions = questions.length;
+    
+    questionIndicator.textContent = `${questionNumber} dari ${totalQuestions}`;
+
+    // Animasi fade-in
+    questionCard.classList.remove('fade-in');
+    setTimeout(() => {
+        questionCard.classList.add('fade-in');
+        
+        let optionsHtml = q.options.map((option, index) => {
+            const isChecked = userAnswers[currentQuestionIndex] === option;
+            const optionId = `q${currentQuestionIndex}-opt${index}`;
+            const selectedClass = isChecked ? 'selected' : '';
+
+            return `
+                <li class="option-item ${selectedClass}" data-option="${option}">
+                    <input type="radio" name="question-${currentQuestionIndex}" id="${optionId}" value="${option}" ${isChecked ? 'checked' : ''} disabled>
+                    <label for="${optionId}">${String.fromCharCode(65 + index)}. ${option}</label>
+                </li>
+            `;
+        }).join('');
+
+        questionCard.innerHTML = `
+            <div class="question-text">${questionNumber}. ${q.question}</div>
+            <ul class="options-list">${optionsHtml}</ul>
+        `;
+
+        // Tambahkan event listener untuk memilih jawaban
+        document.querySelectorAll('.option-item').forEach(item => {
+            item.onclick = function() {
+                handleAnswerSelection(item.getAttribute('data-option'));
+            };
+        });
+
+        updateNavigationButtons();
+    }, 50); // Delay singkat untuk re-trigger animasi
+
+}
+
+function handleAnswerSelection(selectedOption) {
+    // Pastikan tombol submit belum diklik
+    if (localStorage.getItem(QUIZ_COMPLETED_KEY)) return;
+
+    // Reset pilihan sebelumnya
+    document.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+    
+    // Tandai pilihan baru di DOM
+    const selectedItem = document.querySelector(`.option-item[data-option="${selectedOption}"]`);
+    if(selectedItem) {
+        selectedItem.classList.add('selected');
+        // Tandai radio button (meski radio button disabled untuk navigasi, ini hanya untuk visual)
+        selectedItem.querySelector('input[type="radio"]').checked = true;
+    }
+
+
+    // Simpan Jawaban
+    userAnswers[currentQuestionIndex] = selectedOption;
+    
+    // Cek apakah ini soal terakhir untuk menampilkan tombol Submit
+    if (currentQuestionIndex === questions.length - 1) {
+        submitQuizBtn.style.display = 'block';
+        nextBtn.style.display = 'none'; // Sembunyikan 'Selanjutnya' di soal terakhir
+    }
+}
+
+function updateNavigationButtons() {
+    prevBtn.disabled = currentQuestionIndex === 0;
+    
+    // Cek apakah tombol Next harus menjadi Submit
+    if (currentQuestionIndex === questions.length - 1) {
+        nextBtn.style.display = 'none';
+        submitQuizBtn.style.display = 'block';
+    } else {
+        nextBtn.style.display = 'block';
+        submitQuizBtn.style.display = 'none';
+    }
+}
+
+function nextQuestion() {
+    if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+    }
+}
+
+function prevQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+    }
+}
+
+function calculateScore() {
+    let score = 0;
+    questions.forEach((q, index) => {
+        if (userAnswers[index] === q.answer) {
+            score++;
+        }
+    });
+    return score;
+}
+
+function submitQuiz() {
+    stopTimer();
+    const finalScore = calculateScore();
+    const endTime = new Date();
+    const studentData = JSON.parse(localStorage.getItem(STUDENT_DATA_KEY));
+
+    // Waktu Pengerjaan
+    const timeTakenMs = endTime - startTime;
+    const minutes = Math.floor(timeTakenMs / 60000);
+    const seconds = Math.floor((timeTakenMs % 60000) / 1000);
+    const timeTakenString = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    
+    // Data yang disimpan
+    const resultEntry = {
+        Nama: studentData.name,
+        Absen: studentData.absen,
+        Kelas: studentData.studentClass,
+        Skor: finalScore,
+        WaktuSelesai: timeTakenString,
+        Tanggal: endTime.toLocaleString('id-ID')
+    };
+    
+    // Simpan ke localStorage (sebagai array)
+    const storedResults = JSON.parse(localStorage.getItem(QUIZ_RESULTS_KEY) || '[]');
+    storedResults.push(resultEntry);
+    localStorage.setItem(QUIZ_RESULTS_KEY, JSON.stringify(storedResults));
+    localStorage.setItem(QUIZ_COMPLETED_KEY, 'true'); // Tandai kuis sudah selesai
+
+    // Tampilkan Hasil
+    quizContainer.style.display = 'none';
+    resultsScreen.style.display = 'block';
+    
+    document.getElementById('score-display').innerHTML = `Skor Anda: **${finalScore}** dari ${questions.length}`;
+    document.getElementById('time-display').innerHTML = `Waktu pengerjaan: ${timeTakenString}`;
+    document.getElementById('motivation-message').innerHTML = `Kerja bagus, ${studentData.name}! Terus tingkatkan kemampuanmu 💪`;
+    
+    // Non-aktifkan semua tombol (karena kuis sudah selesai)
+    startQuizBtn.disabled = true;
+    submitQuizBtn.disabled = true;
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    quizStatus.innerHTML = `✅ **Kuis telah selesai. Hasil Anda telah direkam.**`;
+
+    // Tampilkan tombol download hasil
+    downloadResultsBtn.style.display = 'block';
+}
+
+function downloadResults() {
+    const results = JSON.parse(localStorage.getItem(QUIZ_RESULTS_KEY) || '[]');
+    if (results.length === 0) {
+        alert('Tidak ada data hasil kuis untuk diunduh.');
+        return;
+    }
+
+    // Header CSV
+    const headers = ["Nama", "Absen", "Kelas", "Skor", "Waktu Selesai", "Tanggal"];
+    
+    // Buat baris data
+    const rows = results.map(result => [
+        result.Nama,
+        result.Absen,
+        result.Kelas,
+        result.Skor,
+        result.WaktuSelesai,
+        result.Tanggal
+    ]);
+
+    let csvContent = headers.join(";") + "\n";
+    rows.forEach(row => {
+        csvContent += row.join(";") + "\n";
+    });
+
+    // Buat link download
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", "hasil_kuis.csv");
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// --- Event Listeners ---
+startQuizBtn.addEventListener('click', startQuiz);
+nextBtn.addEventListener('click', nextQuestion);
+prevBtn.addEventListener('click', prevQuestion);
+submitQuizBtn.addEventListener('click', submitQuiz);
+downloadResultsBtn.addEventListener('click', downloadResults);
+
+// Inisialisasi: Cek status kuis saat halaman dimuat
+document.addEventListener('DOMContentLoaded', checkCompletionStatus);
